@@ -1,0 +1,73 @@
+@startuml CafeManagementSystem
+class Cafe {
+  + name: String
+  + location: String
+  + openCafe()
+  + closeCafe()
+}
+
+class Employee {
+  + id: Integer
+  + name: String
+  + role: String
+  + processOrder(order: Order)
+}
+
+class Customer {
+  + id: Integer
+  + name: String
+  + loyaltyPoints: Integer
+  + placeOrder(items: MenuItem[])
+}
+
+class Order {
+  + id: Integer
+  + date: Date
+  + totalAmount: Double
+  + status: String
+  + calculateTotal()
+}
+
+class OrderLine {
+  + quantity: Integer
+  + subtotal: Double
+}
+
+class MenuItem {
+  + id: Integer
+  + name: String
+  + price: Double
+  + category: String
+  + isAvailable: Boolean
+}
+
+class Payment {
+  + id: Integer
+  + amount: Double
+  + method: String
+  + processPayment()
+}
+
+class InventoryItem {
+  + id: Integer
+  + name: String
+  + stockLevel: Integer
+  + restock(quantity: Integer)
+}
+
+' Associations
+Cafe "1" -- "0..*" Employee : employs >
+Cafe "1" -- "0..*" InventoryItem : manages >
+
+Customer "1" -- "0..*" Order : places >
+
+Employee "1" -- "0..*" Order : handles >
+
+Order "1" -- "1" Payment : has >
+
+Order "1" -- "1..*" OrderLine : consists of >
+
+OrderLine "1" -- "1" MenuItem : references >
+
+MenuItem "0..*" -- "1..*" InventoryItem : uses >
+@enduml
